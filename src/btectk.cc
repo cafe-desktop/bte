@@ -3352,18 +3352,18 @@ spawn_async_cb(GObject *source,
  * @argv: (array zero-terminated=1) (element-type filename): child's argument vector
  * @envv: (allow-none) (array zero-terminated=1) (element-type filename): a list of environment
  *   variables to be added to the environment before starting the process, or %NULL
- * @fds: (nullable) (array length=n_fds) (transfer none) (scope call): an array of file descriptors, or %NULL
+ * @fds: (nullable) (array length=n_fds) (transfer none): an array of file descriptors, or %NULL
  * @n_fds: the number of file descriptors in @fds, or 0 if @fds is %NULL
- * @map_fds: (nullable) (array length=n_map_fds) (transfer none) (scope call): an array of integers, or %NULL
+ * @map_fds: (nullable) (array length=n_map_fds) (transfer none): an array of integers, or %NULL
  * @n_map_fds: the number of elements in @map_fds, or 0 if @map_fds is %NULL
  * @spawn_flags: flags from #GSpawnFlags
- * @child_setup: (allow-none) (scope async): an extra child setup function to run in the child just before exec(), or %NULL
- * @child_setup_data: (nullable) (closure child_setup): user data for @child_setup, or %NULL
- * @child_setup_data_destroy: (nullable) (destroy child_setup_data): a #GDestroyNotify for @child_setup_data, or %NULL
+ * @child_setup: (allow-none) (scope async) (closure child_setup_data) (destroy child_setup_data_destroy): an extra child setup function to run in the child just before exec(), or %NULL
+ * @child_setup_data: (nullable): user data for @child_setup, or %NULL
+ * @child_setup_data_destroy: (nullable): a #GDestroyNotify for @child_setup_data, or %NULL
  * @timeout: a timeout value in ms, -1 for the default timeout, or G_MAXINT to wait indefinitely
  * @cancellable: (allow-none): a #GCancellable, or %NULL
- * @callback: (nullable) (scope async): a #BteTerminalSpawnAsyncCallback, or %NULL
- * @user_data: (closure callback): user data for @callback, or %NULL
+ * @callback: (nullable) (scope async) (closure user_data): a #BteTerminalSpawnAsyncCallback, or %NULL
+ * @user_data: user data for @callback, or %NULL
  *
  * A convenience function that wraps creating the #BtePty and spawning
  * the child process on it. See bte_pty_new_sync(), bte_pty_spawn_with_fds_async(),
@@ -3472,13 +3472,13 @@ catch (...)
  * @envv: (allow-none) (array zero-terminated=1) (element-type filename): a list of environment
  *   variables to be added to the environment before starting the process, or %NULL
  * @spawn_flags: flags from #GSpawnFlags
- * @child_setup: (allow-none) (scope async): an extra child setup function to run in the child just before exec(), or %NULL
- * @child_setup_data: (nullable) (closure child_setup): user data for @child_setup, or %NULL
- * @child_setup_data_destroy: (nullable) (destroy child_setup_data): a #GDestroyNotify for @child_setup_data, or %NULL
+ * @child_setup: (allow-none) (scope async) (closure child_setup_data) (destroy child_setup_data_destroy): an extra child setup function to run in the child just before exec(), or %NULL
+ * @child_setup_data: (nullable): user data for @child_setup, or %NULL
+ * @child_setup_data_destroy: (nullable): a #GDestroyNotify for @child_setup_data, or %NULL
  * @timeout: a timeout value in ms, -1 for the default timeout, or G_MAXINT to wait indefinitely
  * @cancellable: (allow-none): a #GCancellable, or %NULL
- * @callback: (nullable) (scope async): a #BteTerminalSpawnAsyncCallback, or %NULL
- * @user_data: (closure callback): user data for @callback, or %NULL
+ * @callback: (nullable) (scope async) (closure user_data): a #BteTerminalSpawnAsyncCallback, or %NULL
+ * @user_data: user data for @callback, or %NULL
  *
  * A convenience function that wraps creating the #BtePty and spawning
  * the child process on it. Like bte_terminal_spawn_with_fds_async(),
@@ -3629,8 +3629,8 @@ warn_if_callback(BteSelectionFunc func) noexcept
 /**
  * bte_terminal_get_text:
  * @terminal: a #BteTerminal
- * @is_selected: (scope call) (allow-none): a #BteSelectionFunc callback
- * @user_data: (closure): user data to be passed to the callback
+ * @is_selected: (scope call) (closure user_data) (allow-none): a #BteSelectionFunc callback
+ * @user_data: user data to be passed to the callback
  * @attributes: (out caller-allocates) (transfer full) (array) (element-type Bte.CharAttributes): location for storing text attributes
  *
  * Extracts a view of the visible part of the terminal.  If @is_selected is not
@@ -3668,8 +3668,8 @@ catch (...)
 /**
  * bte_terminal_get_text_include_trailing_spaces:
  * @terminal: a #BteTerminal
- * @is_selected: (scope call) (allow-none): a #BteSelectionFunc callback
- * @user_data: (closure): user data to be passed to the callback
+ * @is_selected: (scope call) (closure user_data) (allow-none): a #BteSelectionFunc callback
+ * @user_data: user data to be passed to the callback
  * @attributes: (out caller-allocates) (transfer full) (array) (element-type Bte.CharAttributes): location for storing text attributes
  *
  * Extracts a view of the visible part of the terminal.  If @is_selected is not
@@ -3701,8 +3701,8 @@ bte_terminal_get_text_include_trailing_spaces(BteTerminal *terminal,
  * @start_col: first column to search for data
  * @end_row: last row to search for data
  * @end_col: last column to search for data
- * @is_selected: (scope call) (allow-none): a #BteSelectionFunc callback
- * @user_data: (closure): user data to be passed to the callback
+ * @is_selected: (scope call) (closure user_data) (allow-none): a #BteSelectionFunc callback
+ * @user_data: user data to be passed to the callback
  * @attributes: (out caller-allocates) (transfer full) (array) (element-type Bte.CharAttributes): location for storing text attributes
  *
  * Extracts a view of the visible part of the terminal.  If @is_selected is not
