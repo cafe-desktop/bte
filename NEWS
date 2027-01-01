@@ -1,3 +1,12 @@
+### bte 2.1.0
+
+  * ci: single stub calling the shared workflow
+  * missing: Fix cppcheck dangerousTypeCast warning
+  * Fix cppcheck uninitMemberVar warnings
+  * slowcat: Fix clang analyzer unix.Stream warning
+  * Fix invalid closure/scope introspection annotations
+
+
 ### bte 2.0.0
 
   * meson_options: set _systemd to false by default
