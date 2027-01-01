@@ -152,7 +152,7 @@ fdwalk(int (*cb)(void *data, int fd),
   int dir_fd = open ("/proc/self/fd", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
   if (dir_fd >= 0)
     {
-      char buf[4096];
+      alignas(struct linux_dirent64) char buf[4096];
       int pos, nread;
       struct linux_dirent64 *de;
 
@@ -160,7 +160,7 @@ fdwalk(int (*cb)(void *data, int fd),
         {
           for (pos = 0; pos < nread; pos += de->d_reclen)
             {
-              de = (struct linux_dirent64 *)(buf + pos);
+              de = reinterpret_cast<struct linux_dirent64*>(buf + pos);
 
               fd = filename_to_fd (de->d_name);
               if (fd < 0 || fd == dir_fd)
