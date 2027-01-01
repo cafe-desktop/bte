@@ -52,7 +52,7 @@ catfile(const char *pathname, long delay, long chunksize)
 
 	buf = g_malloc(chunksize);
 
-	while (!feof(fp)) {
+	while (!feof(fp) && !ferror(fp)) {
 		tv.tv_sec = delay / 1000000;
 		tv.tv_usec = delay % 1000000;
 		select(0, NULL, NULL, NULL, &tv);
