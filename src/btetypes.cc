@@ -28,7 +28,7 @@ static_assert(sizeof(bte::grid::coords) == 2 * sizeof(long), "bte::grid::coords 
 
 static_assert(sizeof(bte::grid::span) == 4 * sizeof(long), "bte::grid::span size wrong");
 
-static_assert(std::is_pod<bte::view::coords>::value, "bte::view::coords not POD");
+static_assert(std::is_trivially_copyable<bte::view::coords>::value && std::is_standard_layout<bte::view::coords>::value, "bte::view::coords not trivially copyable or not standard layout");
 static_assert(sizeof(bte::view::coords) == 2 * sizeof(bte::view::coord_t), "bte::view::coords size wrong");
 
 static_assert(std::is_pod<bte::color::rgb>::value, "bte::color::rgb not POD");

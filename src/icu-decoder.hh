@@ -88,8 +88,8 @@ private:
         /* 32 is large enough to avoid UCNV_EXT_MAX_UCHARS and UCNV_ERROR_BUFFER_LENGTH,
          * see comment in icu4c/source/common/ucnv.cpp:ucnv_convertEx().
          */
-        char32_t m_u32_buffer[32];
-        char16_t m_u16_buffer[32];
+        char32_t m_u32_buffer[32] {};
+        char16_t m_u16_buffer[32] {};
 
         constexpr auto u16_buffer() noexcept { return &m_u16_buffer[0]; }
         constexpr auto u32_buffer() noexcept { return &m_u32_buffer[0]; }

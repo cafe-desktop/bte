@@ -53,8 +53,8 @@ public:
 
         unsigned int len{0};
         uint8_t m_flags{0};
-        uint8_t dataminusone;    /* Hack: Keep it right before data, so that data[-1] is valid and usable */
-        uint8_t data[k_chunk_size - 2 * sizeof(void*) - 2 - sizeof(unsigned int)];
+        uint8_t dataminusone = 0;    /* Hack: Keep it right before data, so that data[-1] is valid and usable */
+        uint8_t data[k_chunk_size - 2 * sizeof(void*) - 2 - sizeof(unsigned int)] {};
 
         Chunk() = default;
         Chunk(Chunk const&) = delete;

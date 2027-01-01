@@ -147,8 +147,8 @@ namespace view {
                 IFDEF_DEBUG(char const* to_string() const);
 
         public:
-                coord_t x;
-                coord_t y;
+                coord_t x = 0;
+                coord_t y = 0;
         };
 
         class extents {
@@ -165,8 +165,8 @@ namespace view {
                 IFDEF_DEBUG(char const* to_string() const);
 
         private:
-                coord_t m_width;
-                coord_t m_height;
+                coord_t m_width = 0;
+                coord_t m_height = 0;
         };
 
 } /* namespace view */
