@@ -705,6 +705,7 @@ _bte_boa_encrypt (BteBoa *boa, gsize offset, guint32 overwrite_counter, char *da
 static gboolean
 _bte_boa_decrypt (BteBoa *boa, gsize offset, guint32 overwrite_counter, char *data, unsigned int len)
 {
+#if BTE_CIPHER_TAG_SIZE > 0
         unsigned char tag[BTE_CIPHER_TAG_SIZE];
         unsigned int i, j;
         guint8 faulty = 0;
@@ -732,6 +733,9 @@ _bte_boa_decrypt (BteBoa *boa, gsize offset, guint32 overwrite_counter, char *da
                 faulty |= tag[i] ^ data[j];
         }
         return !faulty;
+#else
+        return TRUE;
+#endif
 }
 
 static int
