@@ -1,0 +1,1 @@
+stream: Fix GCC -Wtype-limits warning in no-gnutls builds

@@ -1,0 +1,1 @@
+Fix cppcheck uninitMemberVar warnings

@@ -1,0 +1,698 @@
+<html>
+<head>
+<title>bte (clang-tools 1:23.1-2) - scan-build results</title>
+<link type="text/css" rel="stylesheet" href="scanview.css"/>
+<script src="sorttable.js"></script>
+<script language='javascript' type="text/javascript">
+function SetDisplay(RowClass, DisplayVal)
+{
+  var Rows = document.getElementsByTagName("tr");
+  for ( var i = 0 ; i < Rows.length; ++i ) {
+    if (Rows[i].className == RowClass) {
+      Rows[i].style.display = DisplayVal;
+    }
+  }
+}
+
+function CopyCheckedStateToCheckButtons(SummaryCheckButton) {
+  var Inputs = document.getElementsByTagName("input");
+  for ( var i = 0 ; i < Inputs.length; ++i ) {
+    if (Inputs[i].type == "checkbox") {
+      if(Inputs[i] != SummaryCheckButton) {
+        Inputs[i].checked = SummaryCheckButton.checked;
+        Inputs[i].onclick();
+      }
+    }
+  }
+}
+
+function returnObjById( id ) {
+    if (document.getElementById)
+        var returnVar = document.getElementById(id);
+    else if (document.all)
+        var returnVar = document.all[id];
+    else if (document.layers)
+        var returnVar = document.layers[id];
+    return returnVar;
+}
+
+var NumUnchecked = 0;
+
+function ToggleDisplay(CheckButton, ClassName) {
+  if (CheckButton.checked) {
+    SetDisplay(ClassName, "");
+    if (--NumUnchecked == 0) {
+      returnObjById("AllBugsCheck").checked = true;
+    }
+  }
+  else {
+    SetDisplay(ClassName, "none");
+    NumUnchecked++;
+    returnObjById("AllBugsCheck").checked = false;
+  }
+}
+</script>
+<!-- SUMMARYENDHEAD -->
+</head>
+<body>
+<h1>bte (clang-tools 1:23.1-2) - scan-build results</h1>
+
+<table>
+<tr><th>User:</th><td>root@ef9e49cc7b8f</td></tr>
+<tr><th>Working Directory:</th><td>/rootdir</td></tr>
+<tr><th>Command Line:</th><td>ninja -C _build</td></tr>
+<tr><th>Clang Version:</th><td>Debian clang version 23.1.8 (1)
+</td></tr>
+<tr><th>Date:</th><td>Fri Jan  1 18:41:48 2027</td></tr>
+</table>
+<h2>Bug Summary</h2><table>
+<thead><tr><td>Bug Type</td><td>Quantity</td><td class="sorttable_nosort">Display?</td></tr></thead>
+<tr style="font-weight:bold"><td class="SUMM_DESC">All Bugs</td><td class="Q">193</td><td><center><input type="checkbox" id="AllBugsCheck" onClick="CopyCheckedStateToCheckButtons(this);" checked/></center></td></tr>
+<tr><th>C++ move semantics</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Use-after-move</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_c++_move_semantics_use-after-move');" checked/></center></td></tr>
+<tr><th>Logic error</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Assigned value is uninitialized</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_assigned_value_is_uninitialized');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Cast from non-struct type to struct type</td><td class="Q">2</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_cast_from_non-struct_type_to_struct_type');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Dereference of null pointer</td><td class="Q">4</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_dereference_of_null_pointer');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Division by zero</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_division_by_zero');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Enum cast out of range</td><td class="Q">4</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_enum_cast_out_of_range');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Garbage return value</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_garbage_return_value');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Out-of-bound access</td><td class="Q">2</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_out-of-bound_access');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Out-of-bound array access</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_out-of-bound_array_access');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Result of operation is garbage or undefined</td><td class="Q">4</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_result_of_operation_is_garbage_or_undefined');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Uninitialized argument value</td><td class="Q">3</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_logic_error_uninitialized_argument_value');" checked/></center></td></tr>
+<tr><th>Stream handling error</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Invalid stream state</td><td class="Q">2</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_stream_handling_error_invalid_stream_state');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Stream already in EOF</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_stream_handling_error_stream_already_in_eof');" checked/></center></td></tr>
+<tr><th>Unused code</th><th colspan=2></th></tr>
+<tr><td class="SUMM_DESC">Dead assignment</td><td class="Q">9</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_dead_assignment');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Dead increment</td><td class="Q">1</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_dead_increment');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Dead initialization</td><td class="Q">6</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_dead_initialization');" checked/></center></td></tr>
+<tr><td class="SUMM_DESC">Unreachable code</td><td class="Q">150</td><td><center><input type="checkbox" onClick="ToggleDisplay(this,'bt_unused_code_unreachable_code');" checked/></center></td></tr>
+</table>
+
+<h2>Filter Results by File</h2>
+<input
+  type="text"
+  id="file_input"
+  onkeyup="searchFiles()"
+  placeholder="Enter a path or filename"
+  title="Enter a path or filename">
+
+<h2>Reports</h2>
+
+<table id="reports_table" class="sortable" style="table-layout:automatic">
+<thead><tr>
+  <td>Bug Group</td>
+  <td class="sorttable_sorted">Bug Type<span id="sorttable_sortfwdind">&nbsp;&#x25BE;</span></td>
+  <td>File</td>
+  <td>Function/Method</td>
+  <td class="Q">Line</td>
+  <td class="Q">Path Length</td>
+  <td class="sorttable_nosort"></td>
+  <!-- REPORTBUGCOL -->
+</tr></thead>
+<tbody>
+<tr class="bt_logic_error_assigned_value_is_uninitialized"><td class="DESC">Logic error</td><td class="DESC">Assigned value is uninitialized</td><td>src/ringview.cc</td><td class="DESC">update</td><td class="Q">279</td><td class="Q">29</td><td><a href="report-c73b17.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c73b17.html" -->
+</tr>
+<tr class="bt_logic_error_cast_from_non-struct_type_to_struct_type"><td class="DESC">Logic error</td><td class="DESC">Cast from non-struct type to struct type</td><td>src/missing.cc</td><td class="DESC">fdwalk</td><td class="Q">163</td><td class="Q">1</td><td><a href="report-172fca.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-172fca.html" -->
+</tr>
+<tr class="bt_logic_error_cast_from_non-struct_type_to_struct_type"><td class="DESC">Logic error</td><td class="DESC">Cast from non-struct type to struct type</td><td>src/bterowdata.cc</td><td class="DESC">_bte_cells_for_cell_array</td><td class="Q">55</td><td class="Q">1</td><td><a href="report-d6aa71.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d6aa71.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/drawing-cairo.cc</td><td class="DESC">draw_text_internal</td><td class="Q">356</td><td class="Q">1</td><td><a href="report-1496b2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1496b2.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/bteaccess.cc</td><td class="DESC">bte_terminal_accessible_get_text_somewhere</td><td class="Q">1106</td><td class="Q">1</td><td><a href="report-25a1e5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-25a1e5.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/bte.cc</td><td class="DESC">widget_key_press</td><td class="Q">4717</td><td class="Q">1</td><td><a href="report-3e278e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3e278e.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/parser-test.cc</td><td class="DESC">test_seq_string</td><td class="Q">281</td><td class="Q">1</td><td><a href="report-579290.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-579290.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/bte.cc</td><td class="DESC">widget_key_press</td><td class="Q">4685</td><td class="Q">1</td><td><a href="report-6fdd47.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6fdd47.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/icu-converter.cc</td><td class="DESC">convert</td><td class="Q">121</td><td class="Q">1</td><td><a href="report-91b95a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-91b95a.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/mev.c</td><td class="DESC">main</td><td class="Q">383</td><td class="Q">1</td><td><a href="report-b1d067.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b1d067.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/bteseq.cc</td><td class="DESC">delete_character</td><td class="Q">916</td><td class="Q">1</td><td><a href="report-cfdf86.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cfdf86.html" -->
+</tr>
+<tr class="bt_unused_code_dead_assignment"><td class="DESC">Unused code</td><td class="DESC">Dead assignment</td><td>src/parser-test.cc</td><td class="DESC">test_seq_string</td><td class="Q">268</td><td class="Q">1</td><td><a href="report-e408dc.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e408dc.html" -->
+</tr>
+<tr class="bt_unused_code_dead_increment"><td class="DESC">Unused code</td><td class="DESC">Dead increment</td><td>src/bidi.cc</td><td class="DESC">implicit_paragraph</td><td class="Q">694</td><td class="Q">1</td><td><a href="report-734667.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-734667.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>src/mev.c</td><td class="DESC">parse_legacy_mouse_mode</td><td class="Q">136</td><td class="Q">1</td><td><a href="report-0413d4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0413d4.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>src/mev.c</td><td class="DESC">parse_legacy_mouse_mode</td><td class="Q">136</td><td class="Q">1</td><td><a href="report-1f7429.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1f7429.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>src/pty.cc</td><td class="DESC">child_setup</td><td class="Q">211</td><td class="Q">1</td><td><a href="report-56bf7f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-56bf7f.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>src/mev.c</td><td class="DESC">parse_legacy_mouse_mode</td><td class="Q">136</td><td class="Q">1</td><td><a href="report-6e48b5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6e48b5.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>src/pty.cc</td><td class="DESC">child_setup</td><td class="Q">189</td><td class="Q">1</td><td><a href="report-9faf9b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9faf9b.html" -->
+</tr>
+<tr class="bt_unused_code_dead_initialization"><td class="DESC">Unused code</td><td class="DESC">Dead initialization</td><td>src/parser-test.cc</td><td class="DESC">test_seq_string</td><td class="Q">261</td><td class="Q">1</td><td><a href="report-f05d69.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f05d69.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>src/reflect.c</td><td class="DESC">main</td><td class="Q">312</td><td class="Q">14</td><td><a href="report-87a543.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-87a543.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>src/reflect.c</td><td class="DESC">update_contents</td><td class="Q">97</td><td class="Q">13</td><td><a href="report-977668.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-977668.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>src/bidi.cc</td><td class="DESC">explicit_line_shape</td><td class="Q">244</td><td class="Q">32</td><td><a href="report-bb3991.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-bb3991.html" -->
+</tr>
+<tr class="bt_logic_error_dereference_of_null_pointer"><td class="DESC">Logic error</td><td class="DESC">Dereference of null pointer</td><td>src/ring.cc</td><td class="DESC">get_hyperlink_at_position</td><td class="Q">685</td><td class="Q">15</td><td><a href="report-c532b0.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c532b0.html" -->
+</tr>
+<tr class="bt_logic_error_division_by_zero"><td class="DESC">Logic error</td><td class="DESC">Division by zero</td><td>src/parser-cat.cc</td><td class="DESC">print_benchmark</td><td class="Q">807</td><td class="Q">13</td><td><a href="report-122706.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-122706.html" -->
+</tr>
+<tr class="bt_logic_error_enum_cast_out_of_range"><td class="DESC">Logic error</td><td class="DESC">Enum cast out of range</td><td>src/bte.cc</td><td class="DESC">connect_pty_read</td><td class="Q">3185</td><td class="Q">13</td><td><a href="report-20e9ec.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-20e9ec.html" -->
+</tr>
+<tr class="bt_logic_error_enum_cast_out_of_range"><td class="DESC">Logic error</td><td class="DESC">Enum cast out of range</td><td>src/app/app.cc</td><td class="DESC">bteapp_window_update_geometry</td><td class="Q">1265</td><td class="Q">20</td><td><a href="report-66f442.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-66f442.html" -->
+</tr>
+<tr class="bt_logic_error_enum_cast_out_of_range"><td class="DESC">Logic error</td><td class="DESC">Enum cast out of range</td><td>src/btectk.cc</td><td class="DESC">bte_get_feature_flags</td><td class="Q">2114</td><td class="Q">2</td><td><a href="report-be4b80.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-be4b80.html" -->
+</tr>
+<tr class="bt_logic_error_enum_cast_out_of_range"><td class="DESC">Logic error</td><td class="DESC">Enum cast out of range</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_geometry_hints_for_window</td><td class="Q">5038</td><td class="Q">13</td><td><a href="report-d1d1fc.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d1d1fc.html" -->
+</tr>
+<tr class="bt_logic_error_garbage_return_value"><td class="DESC">Logic error</td><td class="DESC">Garbage return value</td><td>src/cell.hh</td><td class="DESC">colors</td><td class="Q">95</td><td class="Q">57</td><td><a href="report-3e4a3f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3e4a3f.html" -->
+</tr>
+<tr class="bt_stream_handling_error_invalid_stream_state"><td class="DESC">Stream handling error</td><td class="DESC">Invalid stream state</td><td>src/slowcat.c</td><td class="DESC">catfile</td><td class="Q">60</td><td class="Q">26</td><td><a href="report-0d9c4f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0d9c4f.html" -->
+</tr>
+<tr class="bt_stream_handling_error_invalid_stream_state"><td class="DESC">Stream handling error</td><td class="DESC">Invalid stream state</td><td>_build/tmp-introspectnin91sjx/Bte-2.91.c</td><td class="DESC">read_line</td><td class="Q">89</td><td class="Q">36</td><td><a href="report-5d4bc8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5d4bc8.html" -->
+</tr>
+<tr class="bt_logic_error_out-of-bound_access"><td class="DESC">Logic error</td><td class="DESC">Out-of-bound access</td><td>src/parser-glue.hh</td><td class="DESC">assert_equal_full</td><td class="Q">754</td><td class="Q">21</td><td><a href="report-224ced.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-224ced.html" -->
+</tr>
+<tr class="bt_logic_error_out-of-bound_access"><td class="DESC">Logic error</td><td class="DESC">Out-of-bound access</td><td>src/ringview.cc</td><td class="DESC">set_rows</td><td class="Q">154</td><td class="Q">16</td><td><a href="report-4cdaad.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4cdaad.html" -->
+</tr>
+<tr class="bt_logic_error_out-of-bound_array_access"><td class="DESC">Logic error</td><td class="DESC">Out-of-bound array access</td><td>src/xticker.c</td><td class="DESC">main</td><td class="Q">115</td><td class="Q">23</td><td><a href="report-bc743b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-bc743b.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>src/bteseq.cc</td><td class="DESC">XTERM_WM</td><td class="Q">8617</td><td class="Q">13</td><td><a href="report-264d0e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-264d0e.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>src/color-triple.hh</td><td class="DESC">bte_color_triple_set_back</td><td class="Q">60</td><td class="Q">60</td><td><a href="report-6d2577.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6d2577.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>src/color-triple.hh</td><td class="DESC">bte_color_triple_set_fore</td><td class="Q">54</td><td class="Q">58</td><td><a href="report-d3dd87.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d3dd87.html" -->
+</tr>
+<tr class="bt_logic_error_result_of_operation_is_garbage_or_undefined"><td class="DESC">Logic error</td><td class="DESC">Result of operation is garbage or undefined</td><td>src/bteseq.cc</td><td class="DESC">DECSTBM</td><td class="Q">4756</td><td class="Q">2</td><td><a href="report-fd9592.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-fd9592.html" -->
+</tr>
+<tr class="bt_stream_handling_error_stream_already_in_eof"><td class="DESC">Stream handling error</td><td class="DESC">Stream already in EOF</td><td>_build/tmp-introspectnin91sjx/Bte-2.91.c</td><td class="DESC">read_line</td><td class="Q">89</td><td class="Q">36</td><td><a href="report-9361af.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9361af.html" -->
+</tr>
+<tr class="bt_logic_error_uninitialized_argument_value"><td class="DESC">Logic error</td><td class="DESC">Uninitialized argument value</td><td>src/ringview.cc</td><td class="DESC">update</td><td class="Q">245</td><td class="Q">31</td><td><a href="report-2e3a7f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-2e3a7f.html" -->
+</tr>
+<tr class="bt_logic_error_uninitialized_argument_value"><td class="DESC">Logic error</td><td class="DESC">Uninitialized argument value</td><td>src/ringview.cc</td><td class="DESC">update</td><td class="Q">261</td><td class="Q">30</td><td><a href="report-729e99.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-729e99.html" -->
+</tr>
+<tr class="bt_logic_error_uninitialized_argument_value"><td class="DESC">Logic error</td><td class="DESC">Uninitialized argument value</td><td>src/bte.cc</td><td class="DESC">fudge_pango_colors</td><td class="Q">8389</td><td class="Q">62</td><td><a href="report-fa98f0.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-fa98f0.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">bte_regex_substitute</td><td class="Q">246</td><td class="Q">1</td><td><a href="report-000d94.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-000d94.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_spawn_finish</td><td class="Q">901</td><td class="Q">1</td><td><a href="report-016701.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-016701.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_foreground</td><td class="Q">4277</td><td class="Q">1</td><td><a href="report-0457b2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0457b2.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_check</td><td class="Q">2510</td><td class="Q">1</td><td><a href="report-05ed39.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-05ed39.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_feed</td><td class="Q">3529</td><td class="Q">1</td><td><a href="report-09d63c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-09d63c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/reflect.c</td><td class="DESC">main</td><td class="Q">314</td><td class="Q">1</td><td><a href="report-0ae3cf.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0ae3cf.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4401</td><td class="Q">1</td><td><a href="report-0b4b4f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0b4b4f.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bte.cc</td><td class="DESC">widget_mouse_scroll</td><td class="Q">9424</td><td class="Q">1</td><td><a href="report-0db914.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0db914.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>_build/src/marshal.c</td><td class="DESC">_bte_marshal_VOID__STRING_BOXED</td><td class="Q">69</td><td class="Q">1</td><td><a href="report-0dee25.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0dee25.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_geometry_hints_for_window</td><td class="Q">5031</td><td class="Q">1</td><td><a href="report-0ec200.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0ec200.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bte.cc</td><td class="DESC">widget_mouse_scroll</td><td class="Q">9392</td><td class="Q">1</td><td><a href="report-0eedbd.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-0eedbd.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_size</td><td class="Q">3790</td><td class="Q">1</td><td><a href="report-115998.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-115998.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_clear_background</td><td class="Q">5571</td><td class="Q">1</td><td><a href="report-11ae62.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-11ae62.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_feed_child</td><td class="Q">3558</td><td class="Q">1</td><td><a href="report-12772b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-12772b.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_write_contents_sync</td><td class="Q">5543</td><td class="Q">1</td><td><a href="report-12cc40.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-12cc40.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_remove_all</td><td class="Q">2827</td><td class="Q">1</td><td><a href="report-14a3c4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-14a3c4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteunistr.cc</td><td class="DESC">_bte_unistr_append_unistr</td><td class="Q">147</td><td class="Q">1</td><td><a href="report-14e501.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-14e501.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteaccess.cc</td><td class="DESC">bte_terminal_accessible_action_get_description</td><td class="Q">1667</td><td class="Q">1</td><td><a href="report-15a31f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-15a31f.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_get_size</td><td class="Q">221</td><td class="Q">1</td><td><a href="report-1a71eb.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1a71eb.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteunistr.cc</td><td class="DESC">_bte_unistr_replace_base</td><td class="Q">181</td><td class="Q">1</td><td><a href="report-1fb4e3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-1fb4e3.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_cursor</td><td class="Q">4222</td><td class="Q">1</td><td><a href="report-2345fd.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-2345fd.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_add_regex</td><td class="Q">2466</td><td class="Q">1</td><td><a href="report-2386ee.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-2386ee.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_highlight_foreground</td><td class="Q">4337</td><td class="Q">1</td><td><a href="report-282226.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-282226.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">bte_regex_ref</td><td class="Q">64</td><td class="Q">1</td><td><a href="report-2913ba.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-2913ba.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_background</td><td class="Q">4168</td><td class="Q">1</td><td><a href="report-2ca4e4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-2ca4e4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_column_count</td><td class="Q">4437</td><td class="Q">1</td><td><a href="report-2df629.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-2df629.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteaccess.cc</td><td class="DESC">bte_terminal_accessible_action_set_description</td><td class="Q">1700</td><td class="Q">1</td><td><a href="report-31e057.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-31e057.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_remove</td><td class="Q">2808</td><td class="Q">1</td><td><a href="report-320031.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-320031.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_get_gregex</td><td class="Q">2958</td><td class="Q">1</td><td><a href="report-3432ae.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3432ae.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">_bte_regex_has_multiline_compile_flag</td><td class="Q">215</td><td class="Q">1</td><td><a href="report-376128.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-376128.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">_bte_regex_has_purpose</td><td class="Q">207</td><td class="Q">1</td><td><a href="report-37abf5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-37abf5.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4379</td><td class="Q">1</td><td><a href="report-3835e3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3835e3.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_child_setup</td><td class="Q">132</td><td class="Q">1</td><td><a href="report-3b7fa1.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3b7fa1.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_check_event</td><td class="Q">2543</td><td class="Q">1</td><td><a href="report-3c2a53.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3c2a53.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteaccess.cc</td><td class="DESC">bte_terminal_accessible_action_get_name</td><td class="Q">1679</td><td class="Q">1</td><td><a href="report-3c4db5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3c4db5.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_bold</td><td class="Q">4198</td><td class="Q">1</td><td><a href="report-3d81bd.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3d81bd.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_child_setup</td><td class="Q">134</td><td class="Q">1</td><td><a href="report-3eac95.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3eac95.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/parser.cc</td><td class="DESC">parser_feed_to_state</td><td class="Q">1389</td><td class="Q">1</td><td><a href="report-3fe690.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-3fe690.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_hyperlink_check_event</td><td class="Q">2574</td><td class="Q">1</td><td><a href="report-41d49e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-41d49e.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_unselect_all</td><td class="Q">3033</td><td class="Q">1</td><td><a href="report-43a4d4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-43a4d4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4378</td><td class="Q">1</td><td><a href="report-4467cb.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4467cb.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_cursor_position</td><td class="Q">3059</td><td class="Q">1</td><td><a href="report-449b26.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-449b26.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/reflect.c</td><td class="DESC">text_changed_insert</td><td class="Q">138</td><td class="Q">1</td><td><a href="report-4530ef.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4530ef.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>_build/tmp-introspectnin91sjx/Bte-2.91.c</td><td class="DESC">escaped_printf</td><td class="Q">124</td><td class="Q">1</td><td><a href="report-46ee4c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-46ee4c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/reaper.cc</td><td class="DESC">main</td><td class="Q">182</td><td class="Q">1</td><td><a href="report-4b44a6.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4b44a6.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteaccess.cc</td><td class="DESC">bte_terminal_accessible_text_scrolled</td><td class="Q">638</td><td class="Q">1</td><td><a href="report-4c1341.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4c1341.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_foreground</td><td class="Q">4279</td><td class="Q">1</td><td><a href="report-4c4e5c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4c4e5c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_geometry_hints_for_window</td><td class="Q">5032</td><td class="Q">1</td><td><a href="report-4d65d6.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4d65d6.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_feed</td><td class="Q">3528</td><td class="Q">1</td><td><a href="report-4ecab2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4ecab2.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_property</td><td class="Q">852</td><td class="Q">1</td><td><a href="report-4fb1e8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-4fb1e8.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteunistr.cc</td><td class="DESC">_bte_unistr_append_unistr</td><td class="Q">146</td><td class="Q">1</td><td><a href="report-50214e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-50214e.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_default_colors</td><td class="Q">4419</td><td class="Q">1</td><td><a href="report-507783.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-507783.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">bte_regex_substitute</td><td class="Q">245</td><td class="Q">1</td><td><a href="report-527c32.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-527c32.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_cursor_foreground</td><td class="Q">4256</td><td class="Q">1</td><td><a href="report-53283b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-53283b.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>_build/src/marshal.c</td><td class="DESC">_bte_marshal_VOID__STRING_UINT</td><td class="Q">158</td><td class="Q">1</td><td><a href="report-57002b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-57002b.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_spawn_sync</td><td class="Q">3217</td><td class="Q">1</td><td><a href="report-57f2a4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-57f2a4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteseq.cc</td><td class="DESC">XTERM_WM</td><td class="Q">8617</td><td class="Q">1</td><td><a href="report-5a9d64.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5a9d64.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_spawn_sync</td><td class="Q">3213</td><td class="Q">1</td><td><a href="report-5aebd5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5aebd5.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/icu-decoder.cc</td><td class="DESC">decode</td><td class="Q">108</td><td class="Q">1</td><td><a href="report-5d901e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5d901e.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4399</td><td class="Q">1</td><td><a href="report-5db386.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5db386.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_set_cursor_type</td><td class="Q">2759</td><td class="Q">1</td><td><a href="report-5e0213.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-5e0213.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4373</td><td class="Q">1</td><td><a href="report-61c909.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-61c909.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_bold</td><td class="Q">4194</td><td class="Q">1</td><td><a href="report-62964f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-62964f.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4372</td><td class="Q">1</td><td><a href="report-633098.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-633098.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_foreground</td><td class="Q">4278</td><td class="Q">1</td><td><a href="report-654186.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-654186.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_spawn_sync</td><td class="Q">3215</td><td class="Q">1</td><td><a href="report-654ceb.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-654ceb.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_add_regex</td><td class="Q">2465</td><td class="Q">1</td><td><a href="report-65d2f1.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-65d2f1.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_cursor</td><td class="Q">4221</td><td class="Q">1</td><td><a href="report-6c370a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6c370a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_cursor_foreground</td><td class="Q">4252</td><td class="Q">1</td><td><a href="report-6c5d9a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6c5d9a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_select_all</td><td class="Q">3014</td><td class="Q">1</td><td><a href="report-6c752c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-6c752c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_spawn_finish</td><td class="Q">903</td><td class="Q">1</td><td><a href="report-720bf2.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-720bf2.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_paste_primary</td><td class="Q">2414</td><td class="Q">1</td><td><a href="report-725981.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-725981.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_get_regex</td><td class="Q">2920</td><td class="Q">1</td><td><a href="report-750f35.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-750f35.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/drawing-cairo.cc</td><td class="DESC">get_text_metrics</td><td class="Q">214</td><td class="Q">1</td><td><a href="report-753c0d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-753c0d.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_set_cursor_name</td><td class="Q">2784</td><td class="Q">1</td><td><a href="report-761396.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-761396.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_get_wrap_around</td><td class="Q">2995</td><td class="Q">1</td><td><a href="report-76a311.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-76a311.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_find_next</td><td class="Q">2870</td><td class="Q">1</td><td><a href="report-783fa3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-783fa3.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4392</td><td class="Q">1</td><td><a href="report-79e8f7.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-79e8f7.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_color_background_for_draw</td><td class="Q">5604</td><td class="Q">1</td><td><a href="report-7ae44f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7ae44f.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">bte_regex_substitute</td><td class="Q">243</td><td class="Q">1</td><td><a href="report-7b0af9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7b0af9.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/reaper.cc</td><td class="DESC">main</td><td class="Q">189</td><td class="Q">1</td><td><a href="report-7c5221.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7c5221.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_feed_child_binary</td><td class="Q">3589</td><td class="Q">1</td><td><a href="report-7f32d1.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-7f32d1.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_spawn_sync</td><td class="Q">3216</td><td class="Q">1</td><td><a href="report-807f4f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-807f4f.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteseq.cc</td><td class="DESC">DECSTBM</td><td class="Q">4778</td><td class="Q">1</td><td><a href="report-81d9a6.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-81d9a6.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4388</td><td class="Q">1</td><td><a href="report-822884.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-822884.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4381</td><td class="Q">1</td><td><a href="report-83c6e4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-83c6e4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_find_previous</td><td class="Q">2848</td><td class="Q">1</td><td><a href="report-8561b3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8561b3.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/reflect.c</td><td class="DESC">main</td><td class="Q">317</td><td class="Q">1</td><td><a href="report-85eb38.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-85eb38.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_feed_child_binary</td><td class="Q">3588</td><td class="Q">1</td><td><a href="report-86c17f.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-86c17f.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_size</td><td class="Q">3791</td><td class="Q">1</td><td><a href="report-8757e9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8757e9.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_init</td><td class="Q">580</td><td class="Q">1</td><td><a href="report-876efc.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-876efc.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/widget.cc</td><td class="DESC">key_event_from_cdk</td><td class="Q">361</td><td class="Q">1</td><td><a href="report-891022.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-891022.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_char_width</td><td class="Q">4095</td><td class="Q">1</td><td><a href="report-8a187c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8a187c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_text_range</td><td class="Q">3732</td><td class="Q">1</td><td><a href="report-8b991e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-8b991e.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_set_cursor_name</td><td class="Q">2785</td><td class="Q">1</td><td><a href="report-9007c7.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9007c7.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_cursor_foreground</td><td class="Q">4251</td><td class="Q">1</td><td><a href="report-94668a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-94668a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_copy_clipboard</td><td class="Q">2319</td><td class="Q">1</td><td><a href="report-951a40.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-951a40.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_highlight_foreground</td><td class="Q">4332</td><td class="Q">1</td><td><a href="report-959ada.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-959ada.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>_build/src/marshal.c</td><td class="DESC">_bte_marshal_VOID__UINT_UINT</td><td class="Q">243</td><td class="Q">1</td><td><a href="report-96438c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-96438c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_feed_child</td><td class="Q">3557</td><td class="Q">1</td><td><a href="report-982f6c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-982f6c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_bold</td><td class="Q">4193</td><td class="Q">1</td><td><a href="report-98869d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-98869d.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bte.cc</td><td class="DESC">widget_mouse_scroll</td><td class="Q">9447</td><td class="Q">1</td><td><a href="report-98f0c4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-98f0c4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteseq.cc</td><td class="DESC">DECSTBM</td><td class="Q">4782</td><td class="Q">1</td><td><a href="report-9bac5e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9bac5e.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_spawn_finish</td><td class="Q">902</td><td class="Q">1</td><td><a href="report-9be1bb.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9be1bb.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_highlight</td><td class="Q">4304</td><td class="Q">1</td><td><a href="report-9c1653.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9c1653.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_set_regex</td><td class="Q">2897</td><td class="Q">1</td><td><a href="report-9db4dd.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9db4dd.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">bte_regex_substitute</td><td class="Q">244</td><td class="Q">1</td><td><a href="report-9dc729.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9dc729.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteaccess.cc</td><td class="DESC">bte_terminal_accessible_do_action</td><td class="Q">1637</td><td class="Q">1</td><td><a href="report-9eeb39.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-9eeb39.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_set_utf8</td><td class="Q">258</td><td class="Q">1</td><td><a href="report-a05530.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a05530.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_cursor</td><td class="Q">4226</td><td class="Q">1</td><td><a href="report-a280fd.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a280fd.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_set_cursor</td><td class="Q">2732</td><td class="Q">1</td><td><a href="report-a6a119.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a6a119.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_get_encoding_supported</td><td class="Q">2276</td><td class="Q">1</td><td><a href="report-a80d80.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a80d80.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_background</td><td class="Q">4167</td><td class="Q">1</td><td><a href="report-a8a21a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-a8a21a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4385</td><td class="Q">1</td><td><a href="report-ab606e.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ab606e.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_spawn_sync</td><td class="Q">3214</td><td class="Q">1</td><td><a href="report-aced1a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-aced1a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_highlight</td><td class="Q">4308</td><td class="Q">1</td><td><a href="report-adaf9b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-adaf9b.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bte.cc</td><td class="DESC">widget_mouse_scroll</td><td class="Q">9390</td><td class="Q">1</td><td><a href="report-ae9fdf.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ae9fdf.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">bte_regex_jit</td><td class="Q">194</td><td class="Q">1</td><td><a href="report-af0dc8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-af0dc8.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_write_contents_sync</td><td class="Q">5544</td><td class="Q">1</td><td><a href="report-b031b1.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b031b1.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_new_foreign_sync</td><td class="Q">540</td><td class="Q">1</td><td><a href="report-b192b9.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b192b9.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteregex.cc</td><td class="DESC">bte_regex_unref</td><td class="Q">81</td><td class="Q">1</td><td><a href="report-b292c8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-b292c8.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_set_cursor_type</td><td class="Q">2760</td><td class="Q">1</td><td><a href="report-bbfa7d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-bbfa7d.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteunistr.cc</td><td class="DESC">_bte_unistr_append_to_string</td><td class="Q">201</td><td class="Q">1</td><td><a href="report-bd3fd4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-bd3fd4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_has_selection</td><td class="Q">5057</td><td class="Q">1</td><td><a href="report-c056ff.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c056ff.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_row_count</td><td class="Q">5277</td><td class="Q">1</td><td><a href="report-c2bee7.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c2bee7.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_get_size</td><td class="Q">219</td><td class="Q">1</td><td><a href="report-c71503.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c71503.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_colors</td><td class="Q">4398</td><td class="Q">1</td><td><a href="report-c8deaa.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-c8deaa.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteseq.cc</td><td class="DESC">DECSTBM</td><td class="Q">4757</td><td class="Q">1</td><td><a href="report-ccc546.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ccc546.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/slowcat.c</td><td class="DESC">main</td><td class="Q">106</td><td class="Q">1</td><td><a href="report-cd8ba3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cd8ba3.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_set_cursor</td><td class="Q">2733</td><td class="Q">1</td><td><a href="report-cf978a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-cf978a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_set_wrap_around</td><td class="Q">2976</td><td class="Q">1</td><td><a href="report-d21fcf.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d21fcf.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_copy_clipboard_format</td><td class="Q">2350</td><td class="Q">1</td><td><a href="report-d5b3d5.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d5b3d5.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_spawn_sync</td><td class="Q">3212</td><td class="Q">1</td><td><a href="report-d9f92b.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-d9f92b.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteseq.cc</td><td class="DESC">SCORC</td><td class="Q">6881</td><td class="Q">1</td><td><a href="report-de9a90.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-de9a90.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_background</td><td class="Q">4169</td><td class="Q">1</td><td><a href="report-e06b5d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e06b5d.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_color_background_for_draw</td><td class="Q">5603</td><td class="Q">1</td><td><a href="report-e08419.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e08419.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_highlight_foreground</td><td class="Q">4333</td><td class="Q">1</td><td><a href="report-e3315a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e3315a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_copy_clipboard_format</td><td class="Q">2351</td><td class="Q">1</td><td><a href="report-e70890.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e70890.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_set_utf8</td><td class="Q">256</td><td class="Q">1</td><td><a href="report-e98cd3.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-e98cd3.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_copy_primary</td><td class="Q">2371</td><td class="Q">1</td><td><a href="report-eaa528.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-eaa528.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_paste_clipboard</td><td class="Q">2392</td><td class="Q">1</td><td><a href="report-ec58cb.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ec58cb.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btepty.cc</td><td class="DESC">bte_pty_spawn_finish</td><td class="Q">904</td><td class="Q">1</td><td><a href="report-ee66c4.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-ee66c4.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_search_set_regex</td><td class="Q">2898</td><td class="Q">1</td><td><a href="report-efaeea.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-efaeea.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_match_add_regex</td><td class="Q">2467</td><td class="Q">1</td><td><a href="report-f09121.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f09121.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/bteaccess.cc</td><td class="DESC">bte_terminal_accessible_action_get_keybinding</td><td class="Q">1687</td><td class="Q">1</td><td><a href="report-f1d93a.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f1d93a.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_get_char_height</td><td class="Q">4073</td><td class="Q">1</td><td><a href="report-f335a8.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f335a8.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_set_color_highlight</td><td class="Q">4303</td><td class="Q">1</td><td><a href="report-f532cf.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f532cf.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_spawn_sync</td><td class="Q">3218</td><td class="Q">1</td><td><a href="report-f9ce67.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f9ce67.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>src/btectk.cc</td><td class="DESC">bte_terminal_reset</td><td class="Q">3767</td><td class="Q">1</td><td><a href="report-f9f98c.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-f9f98c.html" -->
+</tr>
+<tr class="bt_unused_code_unreachable_code"><td class="DESC">Unused code</td><td class="DESC">Unreachable code</td><td>_build/tmp-introspectnin91sjx/Bte-2.91.c</td><td class="DESC">value_to_string</td><td class="Q">239</td><td class="Q">1</td><td><a href="report-fb6164.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-fb6164.html" -->
+</tr>
+<tr class="bt_c++_move_semantics_use-after-move"><td class="DESC">C++ move semantics</td><td class="DESC">Use-after-move</td><td>src/refptr-test.cc</td><td class="DESC">test_glib_refptr</td><td class="Q">81</td><td class="Q">5</td><td><a href="report-31b40d.html#EndPath">View Report</a></td>
+<!-- REPORTBUG id="report-31b40d.html" -->
+</tr>
+</tbody>
+</table>
+
+</body></html>
